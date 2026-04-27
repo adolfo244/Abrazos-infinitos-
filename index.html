@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abrazos Virtuales 🫂</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #fff5f7;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .contenedor {
+            z-index: 2;
+            padding: 20px;
+        }
+
+        #corazon-btn {
+            font-size: 100px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            user-select: none;
+            display: inline-block;
+        }
+
+        #corazon-btn:active {
+            transform: scale(0.8);
+        }
+
+        #mensaje {
+            margin-top: 20px;
+            font-size: 1.5rem;
+            color: #d63384;
+            font-weight: bold;
+            min-height: 60px;
+            padding: 0 20px;
+        }
+
+        #contador {
+            margin-top: 10px;
+            color: #888;
+            font-size: 1rem;
+        }
+
+        .corazon-volador {
+            position: absolute;
+            font-size: 24px;
+            pointer-events: none;
+            animation: volar 2s linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes volar {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg) scale(0); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <div id="corazon-btn">🫂</div>
+        <div id="mensaje">Toca el abrazo para empezar...</div>
+        <div id="contador">Te he enviado 0 abrazos hoy</div>
+    </div>
+
+    <script>
+        const frases = [
+            "¡Este es un abrazo muy fuerte! 🫂",
+            "Imagina que te estoy besando la frente ahora mismo. 💋",
+            "Cierra los ojos... ¿sentiste eso? Fue mi cariño. ✨",
+            "No importa la distancia, mi corazón está ahí contigo. ❤️",
+            "¡Beso robado! 😚",
+            "Eres lo más lindo de mi día. 😍",
+            "Todo va a estar bien, aquí estoy para ti. 🧸",
+            "¡Un abrazo de oso virtual! 🐻",
+            "Te amo más que a nada en este mundo. 🌎",
+            "Pronto estaremos así de cerquita... ⏳"
+        ];
+
+        let cuenta = 0;
+        const btn = document.getElementById('corazon-btn');
+        const txt = document.getElementById('mensaje');
+        const con = document.getElementById('contador');
+
+        btn.addEventListener('click', () => {
+            // Actualizar mensaje aleatorio
+            const randomFrase = frases[Math.floor(Math.random() * frases.length)];
+            txt.innerText = randomFrase;
+
+            // Actualizar contador
+            cuenta++;
+            con.innerText = `Te he enviado ${cuenta} abrazos hoy`;
+
+            // Crear corazones voladores
+            for(let i=0; i<5; i++) {
+                crearCorazon();
+            }
+        });
+
+        function crearCorazon() {
+            const c = document.createElement('div');
+            c.classList.add('corazon-volador');
+            c.innerText = '❤️';
+            c.style.left = Math.random() * 100 + 'vw';
+            c.style.bottom = '0';
+            c.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            c.style.animationDuration = (Math.random() * 2 + 1) + 's';
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 2000);
+        }
+    </script>
+</body>
+</html>
